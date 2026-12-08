@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filme de Război - Catalog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🎬 Filme de Război</h1>
+    <p>Catalog conectat la API-ul REST Express.js</p>
+  </header>
+
+  <main>
+    <!-- Formular pentru POST (adăugare) și PUT (editare) -->
+    <section class="form-section">
+      <h2 id="formTitle">Adaugă un film nou</h2>
+      <form id="filmForm">
+        <input type="hidden" id="filmId">
+        <div class="input-group">
+          <input type="text" id="titlu" placeholder="Titlu film" required>
+          <input type="number" id="an" placeholder="An (ex: 2020)" required>
+          <input type="text" id="regizor" placeholder="Regizor" required>
+          <input type="number" step="0.1" min="1" max="10" id="rating" placeholder="Rating (1-10)">
+          <input type="url" id="poster" placeholder="Link imagine (URL)">
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="submitBtn">+ Adaugă Film</button>
+          <button type="button" id="cancelBtn" class="btn-secondary hidden">Anulează editarea</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Grid-ul cu cardurile de filme -->
+    <section class="grid" id="filmeGrid"></section>
+  </main>
+
+  <script>
+    const API_URL = '/api/filme';
+    const IMAGINE_DEFAULT = 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80';
+
+    const filmForm = document.getElementById('filmForm');
+    const formTitle = document.getElementById('formTitle');
+    const submitBtn = document.getElementById('submitBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const filmeGrid = document.getElementById('filmeGrid');
+
+    // 1. GET ALL - Încarcă și afișează toate filmele
+    async function incarcaFilme() {
+      try {
+        const raspuns = await fetch(API_URL);
+        const filme = await raspuns.json();
+        filmeGrid.innerHTML = '';
+
+        filme.forEach(film => {
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          card.innerHTML = `
+            <img src="${film.poster || IMAGINE_DEFAULT}" alt="${film.titlu}" onerror="this.src='${IMAGINE_DEFAULT}'">
+            <div class="card-body">
+              <div>
+                <h3>${film.titlu}</h3>
+                <p class="meta">${film.an} • Regia: ${film.regizor}</p>
+                <span class="rating">★ ${film.rating ?? 'N/A'}</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-edit" onclick="pregatesteEditare(${film.id})">Editează</button>
+                <button class="btn-delete" onclick="stergeFilm(${film.id})">Șterge</button>
+              </div>
+            </div>
+          `;
+          filmeGrid.appendChild(card);
+        });
+      } catch (eroare) {
+        console.error('Eroare la încărcarea filmelor:', eroare);
+      }
+    }
+
+    // 2. POST & PUT - Adaugă sau modifică un film
+    filmForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const id = document.getElementById('filmId').value;
+      const dateFilm = {
+        titlu: document.getElementById('titlu').value,
+        an: document.getElementById('an').value,
+        regizor: document.getElementById('regizor').value,
+        rating: document.getElementById('rating').value,
+        poster: document.getElementById('poster').value
+      };
+
+      const metoda = id ? 'PUT' : 'POST';
+      const url = id ? `${API_URL}/${id}` : API_URL;
+
+      try {
+        const raspuns = await fetch(url, {
+          method: metoda,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dateFilm)
+        });
+
+        if (raspuns.ok) {
+          reseteazaFormular();
+          incarcaFilme();
+        }
+      } catch (eroare) {
+        console.error('Eroare la salvarea filmului:', eroare);
+      }
+    });
+
+    // 3. GET BY ID - Încarcă datele în formular pentru editare
+    async function pregatesteEditare(id) {
+      try {
+        const raspuns = await fetch(`${API_URL}/${id}`);
+        const film = await raspuns.json();
+
+        document.getElementById('filmId').value = film.id;
+        document.getElementById('titlu').value = film.titlu;
+        document.getElementById('an').value = film.an;
+        document.getElementById('regizor').value = film.regizor;
+        document.getElementById('rating').value = film.rating || '';
+        document.getElementById('poster').value = film.poster || '';
+
+        formTitle.textContent = `Editează filmul: ${film.titlu}`;
+        submitBtn.textContent = 'Salvează modificările';
+        cancelBtn.classList.remove('hidden');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (eroare) {
+        console.error('Eroare la preluarea filmului:', eroare);
+      }
+    }
+
+    // 4. DELETE - Șterge un film
+    async function stergeFilm(id) {
+      try {
+        const raspuns = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+        if (raspuns.ok) {
+          incarcaFilme();
+        }
+      } catch (eroare) {
+        console.error('Eroare la ștergerea filmului:', eroare);
+      }
+    }
+
+    function reseteazaFormular() {
+      filmForm.reset();
+      document.getElementById('filmId').value = '';
+      formTitle.textContent = 'Adaugă un film nou';
+      submitBtn.textContent = '+ Adaugă Film';
+      cancelBtn.classList.add('hidden');
+    }
+
+    cancelBtn.addEventListener('click', reseteazaFormular);
+    incarcaFilme();
+  </script>
+</body>
+</html>

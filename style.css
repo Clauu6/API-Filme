@@ -1,0 +1,198 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #38bdf8;
+  margin-bottom: 0.4rem;
+}
+
+header p {
+  color: #94a3b8;
+  font-size: 1.05rem;
+}
+
+/* Secțiunea formularului */
+.form-section {
+  max-width: 1000px;
+  margin: 0 auto 3rem auto;
+  background: #1e293b;
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.form-section h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+}
+
+.input-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+input {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  border-color: #38bdf8;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+#submitBtn {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+#submitBtn:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: #475569;
+  color: #f8fafc;
+}
+
+.btn-secondary:hover {
+  background: #64748b;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Grid carduri */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #1e293b;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+.card img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  background-color: #0f172a;
+}
+
+.card-body {
+  padding: 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+  color: #f8fafc;
+}
+
+.meta {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.rating {
+  display: inline-block;
+  background: #facc15;
+  color: #0f172a;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 1.2rem;
+}
+
+.btn-edit {
+  flex: 1;
+  background: #334155;
+  color: #38bdf8;
+  padding: 8px;
+}
+
+.btn-edit:hover {
+  background: #475569;
+}
+
+.btn-delete {
+  flex: 1;
+  background: #ef4444;
+  color: #ffffff;
+  padding: 8px;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+}
